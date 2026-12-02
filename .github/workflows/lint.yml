@@ -20,6 +20,6 @@ permissions: {}
 jobs:
   workflows:
     name: Workflows
-    uses: dan-petty/github-workflows/.github/workflows/lint.yml@9f8e25c2ff78108cfdba682c9baf9c76a61050fb # v0.5.2
+    uses: dan-petty/github-workflows/.github/workflows/lint.yml@ce14105e8194ee5f86a272ab2374c229f3df2423 # v0.7.0
     permissions:
       contents: read # Check out the repository.
