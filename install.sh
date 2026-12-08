@@ -14,7 +14,7 @@ echo " Installing dotfiles from: ${DOTFILES_DIR}"
 echo "======================================================"
 
 mkdir -p "${CONFIG_DIR}"
-mkdir -p "${CONFIG_DIR}/starship"
+mkdir -p "${CONFIG_DIR}/git"
 
 link_file() {
     local src="$1"
@@ -36,9 +36,19 @@ link_file "${DOTFILES_DIR}/zsh/.zshrc" "${HOME}/.zshrc"
 link_file "${DOTFILES_DIR}/zsh/aliases.zsh" "${HOME}/.aliases.zsh"
 
 # 2. Git
-link_file "${DOTFILES_DIR}/git/.gitconfig" "${HOME}/.gitconfig"
-link_file "${DOTFILES_DIR}/git/.gitignore_global" "${HOME}/.gitignore_global"
-git config --global core.excludesfile "${HOME}/.gitignore_global" || true
+# Git reads these two files by default, so the installer needs no global write.
+link_file "${DOTFILES_DIR}/git/.gitconfig" "${CONFIG_DIR}/git/config"
+link_file "${DOTFILES_DIR}/git/.gitignore_global" "${CONFIG_DIR}/git/ignore"
+
+# Git writes a `--global` value to the XDG config when ~/.gitconfig is missing, which is the tracked
+# file. So ~/.gitconfig stays a machine file: drop the link of an earlier install, keep a regular
+# file as it is, and seed an empty one when none exists.
+if [ -L "${HOME}/.gitconfig" ]; then
+    rm -f "${HOME}/.gitconfig"
+fi
+if [ ! -e "${HOME}/.gitconfig" ]; then
+    touch "${HOME}/.gitconfig"
+fi
 
 # 3. Starship Prompt
 link_file "${DOTFILES_DIR}/starship/starship.toml" "${CONFIG_DIR}/starship.toml"
