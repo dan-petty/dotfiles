@@ -2,14 +2,14 @@
 
 ## Why
 
-`install.sh:39` links `~/.gitconfig` to the tracked `git/.gitconfig`, so each `git config --global` write edits a file of the checkout. `install.sh:41` is the first such write, and `gh auth setup-git` and a VS Code Dev Container write there too. At `main` (67e4a59) with git 2.55.0, `./install.sh` in a temporary `HOME` left ` M git/.gitconfig` in the checkout, which stops the next `git pull` at `pull.rebase = true` of `git/.gitconfig:8-9` (#2).
+`install.sh:39` links `~/.gitconfig` to the tracked `git/.gitconfig`, so each `git config --global` write edits a file of the checkout. `install.sh:41` is the first such write, and `gh auth setup-git` and a VS Code Dev Container write there too. At `main` (298997f) with git 2.55.0, `./install.sh` in a temporary `HOME` left ` M git/.gitconfig` in the checkout, which stops the next `git pull` at `pull.rebase = true` of `git/.gitconfig:8-9` (#2).
 
 ## What Changes
 
 - `install.sh:17`: `mkdir -p "${CONFIG_DIR}/git"` replaces `mkdir -p "${CONFIG_DIR}/starship"`, a directory that no file uses, because `install.sh:44` links `starship.toml` into `${CONFIG_DIR}` directly.
 - `install.sh:39` and `install.sh:40` link `git/.gitconfig` to `${CONFIG_DIR}/git/config` and `git/.gitignore_global` to `${CONFIG_DIR}/git/ignore`. Git reads `$XDG_CONFIG_HOME/git/config` before `~/.gitconfig`, and the default of `core.excludesFile` is `$XDG_CONFIG_HOME/git/ignore`, so both tracked files still apply.
 - After those links, the git section removes a `~/.gitconfig` symlink, so the link of an earlier install goes away, and it creates `~/.gitconfig` as an empty regular file when no file of that name exists. A `git config --global` write then stays on the machine. An existing regular `~/.gitconfig` stays as it is, and git reads it last, so its values override the tracked ones.
-- **BREAKING** for an installed machine: `~/.gitignore_global` no longer exists after an install, and an earlier link at that path stays untouched. `install.sh:41` (`git config --global core.excludesfile`) is deleted, so the installer runs no `git config` command.
+- **BREAKING** for a fresh install: the installer no longer creates `~/.gitignore_global` (an earlier link at that path stays untouched on an already installed machine). `install.sh:41` (`git config --global core.excludesfile`) is deleted, so the installer runs no `git config` command.
 - `git/.gitconfig` and `git/.gitignore_global` keep their content, and `README.md` keeps its structure entry, which names those two files of the checkout.
 - The change alters behavior that a user of the installer observes: where `git config --global` writes, where git reads the tracked settings, and which file holds the global ignores. So it carries the spec delta of the new capability `git-config` and sets no `skip_specs`.
 - The change fits one pull request.
@@ -28,12 +28,12 @@ None.
 
 - Code: `install.sh`
 - Specs: the new capability `git-config`
-- Files of an installed home directory: new links `${CONFIG_DIR}/git/config` and `${CONFIG_DIR}/git/ignore`, a regular `~/.gitconfig`, no `~/.gitignore_global`, no `${CONFIG_DIR}/starship` directory
+- Files of an installed home directory: new links `${CONFIG_DIR}/git/config` and `${CONFIG_DIR}/git/ignore`, a regular `~/.gitconfig`, no new `~/.gitignore_global`, no `${CONFIG_DIR}/starship` directory
 - The change deletes two lines of `install.sh`: the `mkdir` of `${CONFIG_DIR}/starship` and the `git config --global` write. It adds no file.
 
 ## Feasibility
 
-Confirmed against the real system at `main` (67e4a59) on 2026-12-07, with git 2.55.0, bash 5.3.15 and shellcheck 0.11.0.
+Confirmed against the real system at `main` (298997f) on 2026-12-08, with git 2.55.0, bash 5.3.15 and shellcheck 0.11.0.
 
 - A clone of the checkout in a scratch directory, `HOME` set to a new empty directory and `XDG_CONFIG_HOME` unset: `./install.sh` exited 0, and `git status --porcelain` in the clone printed ` M git/.gitconfig`. `git diff -- git/.gitconfig` shows the added line `excludesfile = <temporary home>/.gitignore_global` under `[core]`, which is the write of `install.sh:41` through the link of `install.sh:39`.
 - The same clone with the four edits of this change and the same empty `HOME`: `git status --porcelain` printed nothing, `git config --global test.key 1` wrote `[test] key = 1` into `~/.gitconfig`, `git config --show-origin --get pull.rebase` printed `file:<home>/.config/git/config` and `true`, and `git check-ignore -v .DS_Store` in a scratch repository printed `<home>/.config/git/ignore:2:.DS_Store`.
