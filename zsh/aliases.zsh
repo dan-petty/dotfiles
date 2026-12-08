@@ -40,6 +40,5 @@ alias uvt="uv run pytest"
 
 # DevOps CLI
 alias d="devops"
-alias dci="devops ci"
 alias drev="devops ai review"
 alias dk8s="devops k8s"
