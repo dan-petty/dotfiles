@@ -26,6 +26,10 @@ zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu select
 
+# PATH additions
+typeset -U PATH path
+export PATH="${HOME}/.local/bin:${HOME}/bin:/usr/local/bin:${PATH}"
+
 # Prompt (Starship)
 if command -v starship &>/dev/null; then
     eval "$(starship init zsh)"
@@ -35,6 +39,3 @@ fi
 if [ -f "${HOME}/.aliases.zsh" ]; then
     source "${HOME}/.aliases.zsh"
 fi
-
-# PATH additions
-export PATH="${HOME}/.local/bin:${HOME}/bin:/usr/local/bin:${PATH}"
