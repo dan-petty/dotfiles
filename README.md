@@ -37,6 +37,7 @@ You can configure VS Code and GitHub Codespaces to automatically clone and apply
 - `git/`: Global Git configuration (`.gitconfig`) and global ignores (`.gitignore_global`).
 - `starship/`: Minimalist, high-visibility prompt configuration (`starship.toml`).
 - `tmux/`: Terminal multiplexer configuration (`.tmux.conf`).
+- `tests/`: Shell checks of the tracked files, for example `test_tmux_conf.sh` for `tmux/.tmux.conf`.
 - `.github/workflows/lint.yml`: The check `Workflows / Lint`. It runs actionlint, shellcheck (on `install.sh` and each other `*.sh` file) and zizmor on each pull request and on each push to `main`, through the reusable workflow `lint.yml` of [dan-petty/github-workflows](https://github.com/dan-petty/github-workflows).
 
 ---
