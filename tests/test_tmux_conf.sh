@@ -26,7 +26,7 @@ cleanup() {
   local socket
   command -v tmux >/dev/null 2>&1 || return 0
   for socket in "$SOCKET_PRIMARY" "$SOCKET_FALLBACK"; do
-    tmux kill-server -L "$socket" >/dev/null 2>&1 || true
+    tmux -L "$socket" kill-server >/dev/null 2>&1 || true
   done
 }
 trap cleanup EXIT
@@ -85,6 +85,8 @@ fi
 state='no tmux on this host'
 if command -v tmux >/dev/null 2>&1; then
   tmux_bin="$(command -v tmux)"
+  # A server that runs on a socket of this script reads no -f config, so stop it first.
+  cleanup
   if ! tmux -L "$SOCKET_PRIMARY" -f "$CONFIG" new-session -d; then
     fail "tmux -L ${SOCKET_PRIMARY} starts no session with the config"
   fi
