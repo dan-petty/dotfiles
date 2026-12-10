@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Renovate opens the dependency update pull requests of dotfiles using the shared preset github>dan-petty/infra//renovate/base, which gives the labels and the commit prefixes, such as chore(deps).",
+  "description": "Renovate opens the dependency update pull requests of dotfiles using the shared preset github>dan-petty/github-workflows//renovate/base, which gives the labels, commit prefixes, and GitHub native auto-merge.",
   "extends": [
-    "github>dan-petty/infra//renovate/base"
+    "github>dan-petty/github-workflows//renovate/base"
   ]
 }
