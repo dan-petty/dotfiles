@@ -4,6 +4,19 @@ Personal development configurations, shell customizations, and automated bootstr
 
 ---
 
+## Requirements
+
+`install.sh` links the configuration files into your home directory and moves a regular file that it replaces to `<name>.backup`. It installs no packages, so it installs none of these programs. Install them first:
+
+- `zsh`, set as your login shell, for example with `chsh -s "$(command -v zsh)"`. It reads `~/.zshrc`.
+- `git`: clones this repository and reads `~/.config/git/config`.
+- [`starship`](https://starship.rs): draws the prompt. Without it, `.zshrc` leaves the default prompt and prints no message.
+- [`tmux`](https://github.com/tmux/tmux/wiki): reads `~/.tmux.conf`.
+
+A devcontainer or a codespace must provide these programs too.
+
+---
+
 ## 🚀 Quickstart
 
 ### Automated Installation (Standalone)
@@ -23,10 +36,18 @@ You can configure VS Code and GitHub Codespaces to automatically clone and apply
 ```json
 {
   "dotfiles.repository": "dan-petty/dotfiles",
-  "dotfiles.targetPath": "~/dotfiles",
+  "dotfiles.targetPath": "~/.dotfiles",
   "dotfiles.installCommand": "install.sh"
 }
 ```
+
+### GitHub Codespaces Settings
+GitHub Codespaces takes the repository from the settings of your GitHub account:
+
+1. Open the [Codespaces settings](https://github.com/settings/codespaces).
+2. Under **Dotfiles**, select **Automatically install dotfiles** and choose this repository. The setting takes a repository that you own, so fork this one first if it is not yours.
+
+Each new codespace then clones the repository and runs `install.sh`. A codespace that already exists does not change. See [Personalizing GitHub Codespaces for your account](https://docs.github.com/en/codespaces/setting-your-user-preferences/personalizing-github-codespaces-for-your-account).
 
 ---
 
