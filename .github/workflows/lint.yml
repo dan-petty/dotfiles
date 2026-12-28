@@ -2,10 +2,11 @@ name: Lint
 
 # actionlint checks the workflows of this repository, shellcheck checks the tracked *.sh files,
 # such as install.sh, and zizmor checks .github/, through the reusable workflow lint.yml of
-# dan-petty/github-workflows. The check has the name "Workflows / Lint", and github/repository.yaml
-# declares it as required, so each pull request into main must report it. Thus the workflow has no
-# path filter, and pull_request has no branch filter: a change of the base branch to main is the
-# activity type edited, which starts no run here, so the head commit must have the check before.
+# dan-petty/github-workflows. The check has the name "Workflows / Lint". The ruleset main, which the
+# OpenTofu root tf/github/dan-petty of dan-petty/homelab holds, requires it, so each pull request
+# into main must report it. Thus the workflow has no path filter, and pull_request has no branch
+# filter: a change of the base branch to main is the activity type edited, which starts no run here,
+# so the head commit must have the check before.
 # This repository owns this file: the repository template does not render it. The caller pins the
 # commit of a release tag of dan-petty/github-workflows, with the tag in a comment, and Renovate
 # updates both.
