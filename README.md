@@ -1,38 +1,34 @@
-# Dotfiles (`dan-petty/dotfiles`)
+# dotfiles
 
-Personal development configurations, shell customizations, and automated bootstrapping for macOS, Linux, Devcontainers, and GitHub Codespaces.
-
----
+These are my shell, Git, prompt and tmux settings. One script sets them up on macOS, Linux, dev containers and GitHub Codespaces. They're set up for how I work, but feel free to borrow anything that's useful.
 
 ## Requirements
 
-`install.sh` links the configuration files into your home directory and moves a regular file that it replaces to `<name>.backup`. It installs no packages, so it installs none of these programs. Install them first:
+`install.sh` links the settings into your home directory. If a file is already there, the script keeps it as `<name>.backup`. It doesn't install any programs, so install these first:
 
 - `zsh`, set as your login shell, for example with `chsh -s "$(command -v zsh)"`. It reads `~/.zshrc`.
 - `git`: clones this repository and reads `~/.config/git/config`.
 - [`starship`](https://starship.rs): draws the prompt. Without it, `.zshrc` leaves the default prompt and prints no message.
 - [`tmux`](https://github.com/tmux/tmux/wiki): reads `~/.tmux.conf`.
 
-A devcontainer or a codespace must provide these programs too.
+A dev container or a codespace needs these programs too.
 
----
+## Install
 
-## 🚀 Quickstart
-
-### Automated Installation (Standalone)
 ```bash
 git clone https://github.com/dan-petty/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 ./install.sh
 ```
 
----
+## Dev containers and GitHub Codespaces
 
-## 🐳 Devcontainers & GitHub Codespaces Integration
+VS Code and GitHub Codespaces can apply these dotfiles in every new container.
 
-You can configure VS Code and GitHub Codespaces to automatically clone and apply these dotfiles in every devcontainer environment.
+### VS Code
 
-### VS Code Settings (`settings.json`)
+Add this to your `settings.json`:
+
 ```json
 {
   "dotfiles.repository": "dan-petty/dotfiles",
@@ -41,27 +37,25 @@ You can configure VS Code and GitHub Codespaces to automatically clone and apply
 }
 ```
 
-### GitHub Codespaces Settings
-GitHub Codespaces takes the repository from the settings of your GitHub account:
+### GitHub Codespaces
+
+Codespaces reads the repository from your GitHub account settings:
 
 1. Open the [Codespaces settings](https://github.com/settings/codespaces).
-2. Under **Dotfiles**, select **Automatically install dotfiles** and choose this repository. The setting takes a repository that you own, so fork this one first if it is not yours.
+2. Under **Dotfiles**, select **Automatically install dotfiles** and choose this repository. The setting only takes a repository that you own, so fork this one first.
 
-Each new codespace then clones the repository and runs `install.sh`. A codespace that already exists does not change. See [Personalizing GitHub Codespaces for your account](https://docs.github.com/en/codespaces/setting-your-user-preferences/personalizing-github-codespaces-for-your-account).
+Each new codespace then clones the repository and runs `install.sh`. Codespaces that you already have stay as they are. See [Personalizing GitHub Codespaces for your account](https://docs.github.com/en/codespaces/setting-your-user-preferences/personalizing-github-codespaces-for-your-account).
 
----
+## What's in the repository
 
-## 📁 Repository Structure
-
-- `install.sh`: Idempotent installation & symlinking script.
-- `zsh/`: Zsh shell configuration (`.zshrc`) and productivity aliases (`aliases.zsh`).
-- `git/`: Global Git configuration (`.gitconfig`) and global ignores (`.gitignore_global`).
-- `starship/`: Minimalist, high-visibility prompt configuration (`starship.toml`).
-- `tmux/`: Terminal multiplexer configuration (`.tmux.conf`).
-- `tests/`: Shell checks of the tracked files, for example `test_tmux_conf.sh` for `tmux/.tmux.conf`.
+- `install.sh`: links the settings into your home directory. You can run it again at any time.
+- `zsh/`: the Zsh settings (`.zshrc`) and aliases (`aliases.zsh`).
+- `git/`: the global Git settings (`.gitconfig`) and ignore list (`.gitignore_global`).
+- `starship/`: the prompt (`starship.toml`).
+- `tmux/`: the tmux settings (`.tmux.conf`).
+- `tests/`: shell checks of these files, for example `test_tmux_conf.sh` for `tmux/.tmux.conf`.
 - `.github/workflows/lint.yml`: The check `Workflows / Lint`. It runs actionlint, shellcheck (on `install.sh` and each other `*.sh` file) and zizmor on each pull request and on each push to `main`, through the reusable workflow `lint.yml` of [dan-petty/github-workflows](https://github.com/dan-petty/github-workflows).
 
----
+## License
 
-## 📄 License
-MIT License. See [LICENSE](LICENSE) for details.
+MIT. See [LICENSE](LICENSE).
