@@ -53,6 +53,7 @@ Each new codespace then clones the repository and runs `install.sh`. Codespaces 
 - `git/`: the global Git settings (`.gitconfig`) and ignore list (`.gitignore_global`).
 - `starship/`: the prompt (`starship.toml`).
 - `tmux/`: the tmux settings (`.tmux.conf`).
+- `.devcontainer/`: the dev container of this repository. It has `zsh`, `starship` and `tmux`, so you can try a change of the settings and run the checks in `tests/` there. It does not run `install.sh`.
 - `tests/`: shell checks of these files, for example `test_tmux_conf.sh` for `tmux/.tmux.conf`.
 - `.github/workflows/lint.yml`: The check `Workflows / Lint`. It runs actionlint, shellcheck (on `install.sh` and each other `*.sh` file) and zizmor on each pull request and on each push to `main`, through the reusable workflow `lint.yml` of [dan-petty/github-workflows](https://github.com/dan-petty/github-workflows).
 
